@@ -1,41 +1,48 @@
 name: Build APK
+
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 20
-      - uses: actions/setup-java@v4
+
+      - name: Setup Expo
+        uses: expo/expo-github-action@v8
         with:
-          distribution: temurin
-          java-version: 17
-      - name: Install EAS
-        run: npm install -g eas-cli
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
       - name: Install dependencies
-        run: |
-          rm -rf node_modules package-lock.json
-          npm install
+        run: npm install
+
       - name: Fix app.json - remove all icons
         run: |
-          python3 -c "
-          import json
-          with open('app.json') as f:
-              data = json.load(f)
-          expo = data.get('expo', {})
-          expo.pop('icon', None)
-          expo.pop('splash', None)
-          if 'android' in expo:
-              expo['android'].pop('adaptiveIcon', None)
-              expo['android'].pop('icon', None)
-          with open('app.json', 'w') as f:
-              json.dump(data, f, indent=2)
+          node -e "
+          const fs = require('fs');
+          const app = JSON.parse(fs.readFileSync('app.json', 'utf8'));
+          if (app.expo) {
+            delete app.expo.icon;
+            delete app.expo.android?.adaptiveIcon;
+            delete app.expo.ios?.icon;
+            delete app.expo.splash;
+            delete app.expo.android?.splash;
+            delete app.expo.ios?.splash;
+          }
+          fs.writeFileSync('app.json', JSON.stringify(app, null, 2));
+          console.log('Fixed app.json');
           "
-          echo '{\"cli\":{\"version\":\">= 16.0.0\"},\"build\":{\"preview\":{\"android\":{\"buildType\":\"apk\"}}}}' > eas.json
-          cat eas.json
+
       - name: Build APK with EAS
         run: eas build --platform android --profile preview --non-interactive --wait
         env:
