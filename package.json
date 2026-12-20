@@ -4,6 +4,11 @@
   "main": "index.js",
   "dependencies": {
     "expo": "~53.0.22",
+    "expo-asset": "~11.1.7",
+    "expo-constants": "~17.1.7",
+    "expo-file-system": "~18.1.11",
+    "expo-font": "~13.3.2",
+    "expo-keep-awake": "~14.1.4",
     "expo-status-bar": "~2.2.3",
     "react": "19.0.0",
     "react-native": "0.79.6",
