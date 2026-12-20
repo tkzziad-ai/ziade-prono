@@ -1,7 +1,8 @@
 {
   "expo": {
-    "name": "healthy-red-bubblegum",
-    "slug": "snack-5d57132e-693f-4ba8-baaa-ffb82b14561a",
+    "name": "Ziade pronos",
+    "slug": "ziade-pronos-7",
+    "owner": "tkz012",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -10,6 +11,7 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.tkz012.ziadepronos",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -19,6 +21,11 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "f84738c4-9688-4d08-aa25-850db793234a"
+      }
     }
   }
 }
