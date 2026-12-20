@@ -23,6 +23,9 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Align Expo package versions
+        run: npx expo install --fix
+
       - name: Fix app.json - remove all icons
         run: |
           node -e "
