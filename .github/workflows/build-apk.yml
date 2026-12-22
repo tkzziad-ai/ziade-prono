@@ -26,22 +26,8 @@ jobs:
       - name: Align Expo package versions
         run: npx expo install --fix
 
-      - name: Fix app.json - remove all icons
-        run: |
-          node -e "
-          const fs = require('fs');
-          const app = JSON.parse(fs.readFileSync('app.json', 'utf8'));
-          if (app.expo) {
-            delete app.expo.icon;
-            delete app.expo.android?.adaptiveIcon;
-            delete app.expo.ios?.icon;
-            delete app.expo.splash;
-            delete app.expo.android?.splash;
-            delete app.expo.ios?.splash;
-          }
-          fs.writeFileSync('app.json', JSON.stringify(app, null, 2));
-          console.log('Fixed app.json');
-          "
+      - name: Put icons in assets
+        run: mkdir -p assets && cp *.png assets/
 
       - name: Build APK with EAS
         run: eas build --platform android --profile preview --non-interactive --wait
