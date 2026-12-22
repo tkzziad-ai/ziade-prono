@@ -13,7 +13,7 @@ import { createClient } from '@supabase/supabase-js';
 WebBrowser.maybeCompleteAuthSession();
 
 const SUPABASE_URL = 'https://xabsmylbspgfqrshbnss.supabase.co';
-const SUPABASE_KEY = 'COLLE_ICI_TA_CLE_PUBLISHABLE';
+const SUPABASE_KEY = 'sb_publishable_-_Om8jtb3DKNkxlA0UGQXg_VyboWRSu';
 const REDIRECT = 'ziadepronos://auth';
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
